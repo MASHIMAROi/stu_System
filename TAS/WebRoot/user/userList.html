@@ -1,0 +1,189 @@
+<html>
+<head>
+<title>系统账号列表</title>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<link rel="stylesheet" href="../css/oper_area.css" type="text/css" />
+</head>
+<body>	
+	<!-- ================导航 start=================== -->
+   	<table style="width: 100%;">
+		<tr>
+			<td class="title-bar">
+				<table style="width: 99%">
+					<tr>
+						<td class="title-bar-title-icon">&nbsp;</td>
+						<td class="title-bar-text">系统账号管理 （XXX级XXX班 周思英）</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+	<table>
+		<tr>
+			<td>&nbsp;</td>
+			<td>&nbsp;</td>
+		</tr>
+	</table>
+	<!-- ================导航 end =================== -->
+	
+	<form name="userSearch" method="post" action="">
+	<table style="width: 100%;" class="oper-bar">
+		<tr>
+			<td>
+				<table style="width: 99%">
+					<tr>
+
+						<td style="width: 100;text-align: center;"><input type="button" class="form-button" value="添加用户" onclick="location.href='userEdit.php'"></td>
+						<td></td>
+						<td style="width: 60%; text-align: right;">
+							
+								<table>
+									<tr>
+										<td class="oper-bar-text">用户名称：</td>
+										<td><input type="text" name="username" style="width: 120px;"></td>
+										<td>&nbsp;<input type="submit" value="查询" class="form-button"> <input type="reset" value="清空" class="form-button">
+										</td>
+									</tr>
+								</table>
+							
+						</td>
+					</tr>
+				</table>
+			</td>
+		</tr>
+	</table>
+
+
+	<table style="width: 100%" class="table-frame">
+		<tr>
+			<th class="table-titlebar">ID</th>
+			<th class="table-titlebar">名称</th>
+			<th class="table-titlebar">类型</th>
+			<th class="table-titlebar">添加者</th>
+			<th class="table-titlebar">创建时间</th>
+			<th class="table-titlebar">是否启用</th>
+			<th style="width: 70;" class="table-titlebar">操作</th>
+		</tr>
+		
+		<tr>
+			<td class="table-cell">1</td>
+			<td class="table-cell">张三</td>
+			<td class="table-cell">管理员</td>
+			<td class="table-cell">admin</td>
+			<td class="table-cell">2022-04-06</td>
+			<td class="table-cell">true</td>
+			<td style="text-align: center;" class="table-cell">
+				<a href="userEdit.php?userId=1">改</a> 
+				<a href="#"	onclick="confirmAction(mainForm,'您确定要删除此用户吗？','userEdit.php?classId=1')">删</a>
+			</td>
+		</tr>
+		
+		<tr>
+			<td class="table-cell">1</td>
+			<td class="table-cell">张三</td>
+			<td class="table-cell">管理员</td>
+			<td class="table-cell">admin</td>
+			<td class="table-cell">2022-04-06</td>
+			<td class="table-cell">true</td>
+			<td style="text-align: center;" class="table-cell">
+				<a href="userEdit.php?userId=1">改</a> 
+				<a href="#"	onclick="confirmAction(mainForm,'您确定要删除此用户吗？','userEdit.php?classId=1')">删</a>
+			</td>
+		</tr>
+		
+		<tr>
+			<td class="table-cell">1</td>
+			<td class="table-cell">张三</td>
+			<td class="table-cell">管理员</td>
+			<td class="table-cell">admin</td>
+			<td class="table-cell">2022-04-06</td>
+			<td class="table-cell">true</td>
+			<td style="text-align: center;" class="table-cell">
+				<a href="userEdit.php?userId=1">改</a> 
+				<a href="#"	onclick="confirmAction(mainForm,'您确定要删除此用户吗？','userEdit.php?classId=1')">删</a>
+			</td>
+		</tr>
+		
+		<tr>
+			<td class="table-cell">1</td>
+			<td class="table-cell">张三</td>
+			<td class="table-cell">管理员</td>
+			<td class="table-cell">admin</td>
+			<td class="table-cell">2022-04-06</td>
+			<td class="table-cell">true</td>
+			<td style="text-align: center;" class="table-cell">
+				<a href="userEdit.php?userId=1">改</a> 
+				<a href="#"	onclick="confirmAction(mainForm,'您确定要删除此用户吗？','userEdit.php?classId=1')">删</a>
+			</td>
+		</tr>
+		
+		<tr>
+			<td class="table-cell">1</td>
+			<td class="table-cell">张三</td>
+			<td class="table-cell">管理员</td>
+			<td class="table-cell">admin</td>
+			<td class="table-cell">2022-04-06</td>
+			<td class="table-cell">true</td>
+			<td style="text-align: center;" class="table-cell">
+				<a href="userEdit.php?userId=1">改</a> 
+				<a href="#"	onclick="confirmAction(mainForm,'您确定要删除此用户吗？','userEdit.php?classId=1')">删</a>
+			</td>
+		</tr>
+	</table>
+	</form>
+	
+	<p>&nbsp;</p>
+	<table style="width: 100%; text-align: center;" class="title-bar2">
+		<tr>
+			<td><table style="width: 99%; text-align: center;">
+					<tr>
+						<td class="title-bar2-text">账号信息</td>
+					</tr>
+				</table></td>
+		</tr>
+	</table>
+
+	<form action="" method="post">
+		<input id="classId" name="classId" type="hidden" value="0"/>
+		<table style="width: 100%;">
+			<tr>
+				<td class="table-frame-input-title" style="text-align: right;">用户名称：</td>
+				<td class="table-cell-input"><input name="username" type="text" maxlength="4" style="width:150;"/></td>
+			</tr>
+			<tr>
+				<td class="table-frame-input-title" style="text-align: right;">用户密码：</td>
+				<td class="table-cell-input"><input name="userpwd" type="password" maxlength="20" style="width:150;"/></td>
+			</tr>
+			<tr>
+				<td class="table-frame-input-title" style="text-align: right;">确认密码：</td>
+				<td class="table-cell-input"><input name="userpwdag" type="password" maxlength="20" style="width:150;"/></td>
+			</tr>
+			
+			<tr>
+				<td class="table-frame-input-title" style="text-align: right;">用户类型：</td>
+				<td class="table-cell-input">
+					<select name="usertype" style="width:150;">
+						<option value="">==请选择类型==</option>
+						<option value="admin">管理员</option>
+						<option value="teacher">教师</option>
+						<option value="student">学生</option>
+					</select>
+				</td>
+			</tr>
+			<tr>
+				<td class="table-frame-input-title" style="text-align: right;">是否启用：</td>
+				<td class="table-cell-input">
+					<input name="enable" type="radio" value="1"/>是
+    				<input name="enable" type="radio" value="0" checked/>否
+    				</td>
+			</tr>
+			<tr>
+				<td align="center" colspan="2">
+					<input type="button" value="添加" class="form-button"> 
+					<input type="reset" value="重置" class="form-button">
+				</td>
+			</tr>
+		</table>
+	</form>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01 Frameset//EN" "http://www.w3.org/TR/html4/frameset.dtd">
+<html>
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<title>教学辅助系统后台主界面</title>
+</head>
+<script type="text/javascript">
+	function showOrHiddenLogoFrame(isShow){
+		if(isShow){
+			document.all.middleFrame.cols="180,10,*";		
+		}else{
+			document.all.middleFrame.cols="0,10,*";		
+		}		
+	}
+</script>
+<frameset rows="60,30,*,4" frameborder="no" framespacing="0">
+    <frame src="logo.jsp" scrolling="no">
+    <frame src="menu_tab.html" scrolling="no">    
+	<frameset cols="180,10,*" id="middleFrame">
+		<frame src="menu.jsp" scrolling="no">
+		<frame src="left_ctrl_bar.html" scrolling="no">
+		<frame src="welcome.html" name="mainFrame">
+	</frameset>    
+    <frame src="state_bar.html" scrolling="no">    
+    <noframes>
+    <body>
+    <p>对不起，你的浏览器不支持框架！</p>
+    </body>
+    </noframes>
+</frameset>
+</html>

@@ -1,0 +1,201 @@
+<html>
+<head>
+	<title>教学辅助系统用户注册</title>
+	<script type="text/javascript" src="js/common.js"></script>
+    <style type="text/css">
+	<!--
+	table,tr,td{ 
+		padding:0px; 
+		margin: 0 auto; 
+		border: 0; 
+		border-spacing: 0px;		
+	}
+		table
+	{
+	    border-collapse:collapse;
+	}
+	.dl{ font-size:12px; color:#FFF; font-family:"宋体"; line-height:22px;
+	}
+	-->
+	</style>
+	<script type="text/javascript">
+	
+	
+	function checkUser(){
+		var username = document.all.username.value;
+		if(username == ""){
+			alert("请输入用户名！");
+			return;
+		}
+				
+		createHttpRequest();
+		
+		xmlHttp.onreadystatechange = processor;
+		var url = "checkUser.do";
+		//var url = "checkUser.do?username="+encodeURI(username);
+	
+		xmlHttp.open("post", url, true);
+		xmlHttp.setRequestHeader("Content-Type","application/x-www-form-urlencoded;charset=UTF-8");
+		xmlHttp.send("username="+username);		
+	}
+	
+	//处理状态改变的函数
+	function processor(){
+		var responText;
+		//alert(xmlHttp.readyState);
+		if(xmlHttp.readyState == 4){
+			//alert(xmlHttp.status);
+			if(xmlHttp.status == 200){
+				responText = xmlHttp.responseText;
+				
+				if(responText.indexOf("true") != -1) {
+					document.getElementById("msg").innerHTML = "用户已经被注册！";
+					document.getElementById("regOper").value = "false";	
+				}else{
+					document.getElementById("msg").innerHTML = "恭喜用户可注册！";
+					document.getElementById("regOper").value = "true";	
+				}	
+			}	
+		}
+	}
+	</script>
+	<script type="text/javascript">
+	function operator(formId){
+		if(submitCheck()){
+			 document.getElementById(formId).submit();	
+		}	
+		
+	}
+	
+	function submitCheck(){
+		if(document.getElementById("regOper").value == "false"){
+	 		alert("用户名已经被注册，请更改！");
+	 		document.getElementById("username").focus();
+	 		return false;
+	 	}
+		
+		if(isBlankById("username","用户名")){
+			return false;		
+		}
+		
+		if(isBlankById("userpwd","密码")){
+			return false;		
+		}
+		
+		if(isBlankById("userpwdag","确认密码")){
+			return false;		
+		}
+		
+		if(isBlankById("usertype","用户类型")){
+			return false;		
+		}
+		
+		var pwdEle = document.getElementById("userpwd");
+		var pwdagEle = document.getElementById("userpwdag");
+		if(pwdEle.value != pwdagEle.value){
+			alert("两次输入的密码不一致");
+			pwdagEle.focus();
+			return false;
+		}
+		return true;
+	}
+
+	
+	</script>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8" /></head>
+<body background="images/login/oper_area_border_top_line.gif">
+	<div style="text-align:center; margin:0 auto;">
+      <table style="width:99%; height:100%">
+       <tr>
+       	<td style="text-align:center;">
+    	<table style="width:597; text-align:center">
+          <tr>
+            <td style="width:205;"><img src="images/login/lo_03.gif" width="205" height="103"/></td>
+            <td><img src="images/login/lo_04.gif" width="392" height="103" /></td>
+          </tr>
+          <tr>
+            <td><img src="images/login/lo_06.gif" width="205" height="211" /></td>
+            <td>
+              <table style="width:100%;">
+                 <tr>
+                 	<td>
+                       <table style="width:100%;">
+                          <tr>
+                            <td style="height: 15">&nbsp;</td>
+                          </tr>
+                          <tr>
+                            <td>
+                                <table style="width:100%;">
+                                  <tr>
+                                    <td style="width:15%;">&nbsp;</td>
+                                    <td style="width:85%;">
+                                    <form action="regUser.do" id="userReg" method="post">
+                                        <table style="width:100%; height:160;">
+                                          <tr>
+                                            <td style="width:25%;" class="dl">用&nbsp;户&nbsp;名：</td>
+                                            <td>                   
+                                            	<input name="username" id="username" type="text"  style="width: 160;" onchange="checkUser();"/>
+                                            	<span id="msg" style="color: red;font-size: 10px;"></span>
+                                            	<input type="hidden" id="regOper">
+                                            </td>
+                                          </tr>
+                                          <tr>
+                                            <td  class="dl">密&nbsp;&nbsp;&nbsp;&nbsp;码：</td>
+                                            <td><input name="userpwd" id="userpwd" type="password" style="width: 160;" /></td>
+                                          </tr>
+                                           <tr>
+                                            <td  class="dl">确认密码：</td>
+                                            <td><input name="userpwdag" id="userpwdag" type="password" style="width: 160;" /></td>
+                                          </tr>
+                                          <tr>
+                                            <td class="dl">类&nbsp;&nbsp;&nbsp;&nbsp;型：</td>
+                                            <td><select name="usertype" id="usertype" style="width: 160;">
+                                            <option value="">--请选择--</option>
+                                              <option value="admin">管理员</option>
+                                              <option value="teacher">教师</option>
+                                              <option value="student">学生</option>
+                                            </select></td>
+                                          </tr>
+                                          <tr>
+                                            <td colspan="2" align="center">
+                                            <!-- <input type="image" src="images/login/reg.gif" />  -->
+                                            <img alt="" src="images/login/reg.gif" onclick="operator('userReg')" style="cursor: pointer;">
+                                            </td>
+                                          </tr>
+                                        </table>
+        
+                                    </form>
+                                    </td>
+                                  </tr>
+                                </table>
+        
+                            
+                            
+                            </td>
+                          </tr>
+                        </table>
+                    
+                    </td>
+                    <td style="width:0%; vertical-align: right;"><img src="images/login/lo_072.gif" width="1" height="211" /></td>
+                 </tr>   
+                </table>
+            
+            	
+			</td>
+          </tr>
+          <tr>
+            <td colspan="2"><img src="images/login/lo.gif" width="597" height="36" /></td>
+           
+          </tr>
+          <tr>
+            <td colspan="2">如果已经注册，点击<a href="login.html">这里</a>登录！</td>
+            
+          </tr>
+        </table>
+     </td>
+     </tr>
+     </table>
+    </div>
+</body>
+
+</html>
